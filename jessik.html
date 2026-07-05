@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JESSIK - Generador Literario Accesible</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --rosa-pastel: #fff5f8;
+            --rosa-fuerte: #ff69b4;
+            --azul-electrico: #007bff;
+            --dorado: #d4af37;
+            --texto-oscuro: #333;
+        }
+        body { font-family: 'Segoe UI', sans-serif; padding: 20px; background-color: var(--rosa-pastel); color: var(--texto-oscuro); }
+        .panel { 
+            background: white; padding: 30px; border-radius: 20px; max-width: 750px; 
+            margin: auto; border: 3px solid var(--rosa-fuerte); box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+        }
+        
+        .logo-contenedor { text-align: center; margin-bottom: 10px; }
+        .logo-jessik {
+            display: inline-block; font-size: 2.5rem; font-weight: 900; letter-spacing: 6px;
+            color: var(--rosa-fuerte); border-bottom: 4px solid var(--azul-electrico);
+            padding-bottom: 5px; font-family: 'Georgia', serif;
+        }
+
+        h2.seccion-titulo {
+            font-size: 1.2rem; color: var(--azul-electrico); border-bottom: 2px solid var(--rosa-pastel);
+            padding-bottom: 8px; margin-top: 35px; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px;
+        }
+
+        label { font-weight: bold; display: block; margin-top: 15px; font-size: 14px; color: #444; }
+        select, textarea, input[type="text"], input[type="file"] { 
+            width: 100%; padding: 12px; margin-top: 5px; border-radius: 10px; 
+            border: 2px solid var(--rosa-pastel); font-size: 16px; box-sizing: border-box;
+        }
+        select:focus, textarea:focus, input:focus { border-color: var(--azul-electrico); outline: none; box-shadow: 0 0 5px rgba(0,123,255,0.3); }
+
+        #contenedor-imagen {
+            width: 100%; max-width: 520px; margin: 30px auto; 
+            display: flex; flex-direction: column; position: relative;
+            overflow: hidden; box-sizing: border-box; background-color: black;
+            background-size: cover; background-position: center;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.3); transition: all 0.3s ease;
+        }
+
+        .f-normal { aspect-ratio: 1 / 1.41; min-height: 650px; } 
+        .f-post { aspect-ratio: 9 / 16; max-height: 750px; } 
+        .f-infinita { aspect-ratio: auto; min-height: 1200px; } 
+        .f-libro-cerrado { aspect-ratio: 1 / 1.1; max-height: 500px; border-radius: 5px 30px 30px 5px !important; box-shadow: inset 30px 0 25px rgba(0,0,0,0.6), inset 32px 0 5px rgba(255,255,255,0.05), inset -5px 0 10px rgba(0,0,0,0.2); } 
+        .f-libro-abierto { max-width: 850px !important; aspect-ratio: 1.41 / 1; min-height: 550px; display: block !important; box-shadow: inset 0 0 50px rgba(0,0,0,0.2); } 
+        
+        .f-libro-abierto #texto-final { column-count: 2; column-gap: 50px; column-rule: 1px solid rgba(0,0,0,0.1); }
+        .f-libro-abierto #titulo-final { width: 45%; } 
+        .f-libro-abierto::after { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 60px; transform: translateX(-50%); background: linear-gradient(to right, transparent, rgba(0,0,0,0.3), rgba(0,0,0,0.5), rgba(0,0,0,0.3), transparent); pointer-events: none; z-index: 5; }
+
+        #cuadro-texto { width: 100%; height: 100%; padding: 40px; padding-bottom: 90px; box-sizing: border-box; z-index: 2; display: flex; flex-direction: column; flex-grow: 1; overflow: hidden; }
+        .f-post #cuadro-texto { padding: 12% 7% 20% 7%; }
+        
+        #titulo-final { margin-bottom: 20px; width: 100%; line-height: 1.2; z-index: 3; transition: font-size 0.1s; }
+        #texto-final { width: 100%; white-space: pre-wrap; word-wrap: break-word; line-height: 1.4; z-index: 3; transition: font-size 0.1s; }
+
+        .efecto-grabado { text-shadow: -1px -2px 2px rgba(0,0,0,0.8), 1px 1px 1px rgba(255,255,255,0.25); }
+        .efecto-relieve { text-shadow: 1px 2px 3px rgba(0,0,0,0.8), -1px -1px 2px rgba(255,255,255,0.35); }
+
+        /* NUEVAS RUTAS DE ENLAZADO LOCAL REESTRUCTURADAS */
+        .fondo-antiguo { background-color: #fdf5e6; background-image: url('Fondos/papelantiguo.png') !important; }
+        .fondo-cuero { background-color: #3e2723; background-image: url('Fondos/cuero.png') !important; }
+        .fondo-marmol { background-color: #f0f0f0; background-image: url('Fondos/marmol.png') !important; }
+        .fondo-acuarela { background-color: #fff; background-image: url('Fondos/acuarela.png') !important; }
+
+        .firma-base {
+            align-self: flex-end; margin-right: 30px; margin-bottom: 30px; margin-top: auto;
+            font-size: 15px; font-weight: bold; z-index: 4; text-transform: uppercase;
+            display: flex; justify-content: center; align-items: center; text-align: center;
+            background-repeat: no-repeat; background-position: center; background-size: 100% 100%;
+        }
+
+        .botones { display: flex; gap: 15px; margin-top: 30px; }
+        button { flex: 1; padding: 15px; border-radius: 12px; border: 3px solid var(--azul-electrico); font-weight: bold; cursor: pointer; color: white; background: var(--rosa-fuerte); transition: all 0.2s ease; font-size: 16px; }
+        button:hover { transform: translateY(-2px); box-shadow: 0 5px 10px rgba(0,0,0,0.1); }
+        .btn-secundario { background: #eee; color: #333; border-color: #bbb; }
+        .btn-peligro { background: white; color: #dc3545; border-color: #dc3545; }
+
+        #modal-ayuda { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 100; justify-content: center; align-items: center; }
+        .modal-contenido { background: white; padding: 30px; border-radius: 20px; max-width: 600px; border: 4px solid var(--azul-electrico); line-height: 1.6; max-height: 85vh; overflow-y: auto; }
+        #canvas-estrellas { position: fixed; top: 0; left: 0; pointer-events: none; width: 100%; height: 100%; z-index: 200; }
+    </style>
+</head>
+<body>
+
+<canvas id="canvas-estrellas"></canvas>
+
+<div class="panel">
+    <div class="logo-contenedor" aria-label="Logotipo de JESSIK">
+        <span class="logo-jessik">JESSIK</span>
+    </div>
+
+    <div id="sistema-avisos" aria-live="assertive" style="position: absolute; left: -9999px;"></div>
+
+    <h2 class="seccion-titulo">1. Contenido Literario</h2>
+
+    <label for="titulo-input">Título de la Obra:</label>
+    <input type="text" id="titulo-input" oninput="actualizar()" placeholder="Escribe el título del texto...">
+
+    <label for="texto-input">Cuerpo del Texto:</label>
+    <textarea id="texto-input" rows="10" oninput="actualizar()" spellcheck="true" placeholder="Escribe tus versos aquí..."></textarea>
+    <div id="aviso-desbordamiento" aria-live="polite" style="color: #dc3545; font-weight: bold; margin-top: 8px; text-align: center;"></div>
+
+    <h2 class="seccion-titulo">2. Diseño y Estilo</h2>
+
+    <label>Color y Alineación del Título:</label>
+    <div style="display: flex; gap: 10px;">
+        <select id="color-titulo" class="selector-color" onchange="actualizar()" style="flex:1;"></select>
+        <select id="ali-h-titulo" onchange="actualizar()" style="flex:1;">
+            <option value="center">Alineación: Centro</option>
+            <option value="left">Alineación: Izquierda</option>
+            <option value="right">Alineación: Derecha</option>
+        </select>
+    </div>
+
+    <label for="tamano-titulo-select">Fuente, Efecto y Tamaño del Título:</label>
+    <div style="display: flex; gap: 10px;">
+        <select id="fuente-titulo" class="selector-fuente" onchange="actualizar()" style="flex:2;"></select>
+        <select id="tamano-titulo-select" onchange="sonarYActualizar('Tamaño del título cambiado')" style="flex:1;">
+            <option value="mini">Tamaño: Mini</option>
+            <option value="pequena">Tamaño: Pequeña</option>
+            <option value="normal" selected>Tamaño: Normal</option>
+            <option value="grande">Tamaño: Grande</option>
+            <option value="macro">Tamaño: Macro</option>
+        </select>
+        <select id="efecto-titulo" onchange="actualizar()" style="flex:1;">
+            <option value="ninguno">Efecto: Ninguno</option>
+            <option value="efecto-grabado">Efecto: Grabado hundido (Claros)</option>
+            <option value="efecto-relieve">Efecto: Relieve 3D (Oscuros)</option>
+        </select>
+    </div>
+
+    <label>Color y Alineación del Cuerpo:</label>
+    <div style="display: flex; gap: 10px;">
+        <select id="color-cuerpo" class="selector-color" onchange="actualizar()" style="flex:1;"></select>
+        <select id="ali-h-cuerpo" onchange="actualizar()" style="flex:1;">
+            <option value="left">Alineación: Izquierda</option>
+            <option value="center">Alineación: Centro</option>
+            <option value="right">Alineación: Derecha</option>
+        </select>
+    </div>
+
+    <label for="tamano-cuerpo-select">Fuente, Efecto y Tamaño del Cuerpo:</label>
+    <div style="display: flex; gap: 10px;">
+        <select id="fuente-cuerpo" class="selector-fuente" onchange="actualizar()" style="flex:2;"></select>
+        <select id="tamano-cuerpo-select" onchange="sonarYActualizar('Tamaño del cuerpo cambiado')" style="flex:1;">
+            <option value="mini">Tamaño: Mini</option>
+            <option value="pequena">Tamaño: Pequeña</option>
+            <option value="normal" selected>Tamaño: Normal</option>
+            <option value="grande">Tamaño: Grande</option>
+            <option value="macro">Tamaño: Macro</option>
+        </select>
+        <select id="efecto-cuerpo" onchange="actualizar()" style="flex:1;">
+            <option value="ninguno">Efecto: Ninguno</option>
+            <option value="efecto-grabado">Efecto: Grabado hundido (Claros)</option>
+            <option value="efecto-relieve">Efecto: Relieve 3D (Oscuros)</option>
+        </select>
+    </div>
+
+    <h2 class="seccion-titulo">3. Formato y Fondo</h2>
+
+    <label>Fondo Predeterminado:</label>
+    <select id="select-fondo" onchange="actualizar()">
+        <optgroup label="Colores y Texturas Claras Locales">
+            <option value="white">Blanco Limpio Sólido</option>
+            <option value="fondo-antiguo">Textura: Papel Antiguo (.png)</option>
+            <option value="fondo-marmol">Textura: Mármol Fino (.png)</option>
+            <option value="fondo-acuarela">Textura: Acuarela Pastel (.png)</option>
+        </optgroup>
+        <optgroup label="Colores y Texturas Oscuras Locales">
+            <option value="black">Negro Profundo Sólido</option>
+            <option value="#3e2723">Café Chocolate Sólido</option>
+            <option value="#800000">Rojo Vino Sólido</option>
+            <option value="fondo-cuero">Textura: Cuero / Piel (.png)</option>
+        </optgroup>
+    </select>
+
+    <label for="subir-fondo">Imagen de fondo personalizada:</label>
+    <div style="display: flex; gap: 10px; align-items: center;">
+        <input type="file" id="subir-fondo" accept="image/*" onchange="cargarImagenUsuario(event)" style="flex:2;">
+        <button class="btn-peligro" onclick="eliminarImagenUsuario()" style="flex:1; padding:10px;">Quitar Imagen</button>
+    </div>
+
+    <div style="display: flex; gap: 10px; margin-top:15px;">
+        <select id="select-formato" onchange="actualizar()" style="flex:1;">
+            <option value="f-normal">Proporción: Hoja Normal (1 página de Word)</option>
+            <option value="f-post">Proporción: Pantalla vertical (1/4 de página de Word)</option>
+            <option value="f-libro-abierto">Proporción: Libro Abierto (2 páginas de Word)</option>
+            <option value="f-libro-cerrado">Proporción: Portada de Libro Cerrado (3/4 de página)</option>
+            <option value="f-infinita">Proporción: Hoja Infinita (Para textos muy largos)</option>
+        </select>
+        <select id="ali-v-cuerpo" onchange="actualizar()" style="flex:1;">
+            <option value="flex-start">Distribución: Iniciar desde arriba</option>
+            <option value="center">Distribución: Centrar verticalmente</option>
+        </select>
+    </div>
+
+    <h2 class="seccion-titulo">4. Firma y Descarga</h2>
+
+    <div style="display: flex; gap: 10px;">
+        <div style="flex:1;">
+            <label>Grosor del Margen:</label>
+            <select id="select-grosor-margen" onchange="actualizar()">
+                <option value="0">Sin Margen</option>
+                <option value="10">Línea Fina</option>
+                <option value="25">Línea Gruesa</option>
+            </select>
+        </div>
+        <div style="flex:1;">
+            <label>Color del Margen:</label>
+            <select id="color-margen" class="selector-color" onchange="actualizar()"></select>
+        </div>
+    </div>
+
+    <label for="marca-input">Firma / Marca de Agua:</label>
+    <input type="text" id="marca-input" value="JESSIK" oninput="actualizar()">
+    
+    <div style="display: flex; gap: 10px; margin-top:5px;">
+        <select id="forma-firma" onchange="actualizar()" style="flex:1;">
+            <option value="forma-ovalo">Forma: Óvalo</option>
+            <option value="forma-rectangulo">Forma: Rectángulo</option>
+            <option value="forma-circulo">Forma: Círculo</option>
+            <option value="forma-corazon">Forma: Corazón (Máx. 4 letras)</option>
+            <option value="forma-estrella">Forma: Estrella (Máx. 4 letras)</option>
+            <option value="forma-nube">Forma: Nube (Máx. 4 letras)</option>
+        </select>
+        <select id="color-firma" class="selector-color" onchange="actualizar()" style="flex:1;"></select>
+        <select id="fuente-firma" class="selector-fuente" onchange="actualizar()" style="flex:1;"></select>
+    </div>
+
+    <h2 class="seccion-titulo">5. Tus Configuraciones Guardadas</h2>
+    
+    <label for="nombre-config">Guardar diseño actual:</label>
+    <div style="display: flex; gap: 10px;">
+        <input type="text" id="nombre-config" placeholder="Nombre (Ej. Redes Oscuro)" style="flex:2;">
+        <button onclick="sonarBeep(); guardarConfiguracion();" style="flex:1; padding:10px;">Guardar</button>
+    </div>
+
+    <label for="lista-configs" style="margin-top:15px;">Cargar o eliminar diseño existente:</label>
+    <div style="display: flex; gap: 10px;">
+        <select id="lista-configs" style="flex:2;"></select>
+        <div style="display:flex; flex:1; gap:5px;">
+            <button class="btn-secundario" onclick="sonarBeep(); cargarConfiguracion();" style="padding:10px;">Cargar</button>
+            <button class="btn-peligro" onclick="sonarBeep(); eliminarConfiguracion();" style="padding:10px;">Eliminar</button>
+        </div>
+    </div>
+
+    <div id="contenedor-imagen" aria-hidden="true">
+        <div id="cuadro-texto">
+            <div id="titulo-final"></div>
+            <div id="texto-final"></div>
+        </div>
+        <div id="marca-display" class="firma-base"></div>
+    </div>
+
+    <div class="botones">
+        <button onclick="sonarBeep(); toggleAyuda();" class="btn-secundario">Manual de Ayuda</button>
+        <button onclick="sonarBeep(); descargar();">Descargar Obra</button>
+    </div>
+</div>
+
+<div id="modal-ayuda">
+    <div class="modal-contenido">
+        <h3>¡Hola, soy Jess! Bienvenido a JESSIK 🎀✨</h3>
+        <p>Diseñé este espacio para que las personas a las que nos gusta escribir podamos generar diseños hermosos de nuestras obras con total autonomía. &lt;3</p>
+        <button onclick="sonarBeep(); toggleAyuda();" style="background: var(--azul-electrico); color:white; width:100%; padding:12px; border-radius:10px; border:none; margin-top:15px; font-weight:bold;">Entendido</button>
+    </div>
+</div>
+
+<script>
+    const tonosOscuros = ["black", "#808080", "#3e2723", "#800000", "#dc143c", "#228b22", "#000080", "#007bff", "fondo-cuero"];
+    const tonosClaros = ["white", "#c0c0c0", "#d4af37", "#ffdb58", "#50c878", "#87ceeb", "#dda0dd", "#c8a2c8", "#ff69b4", "#ffb6c1", "#ff8c00", "fondo-antiguo", "fondo-marmol", "fondo-acuarela"];
+    
+    let imagenUsuarioActiva = false;
+    let datosImagenActual = null;
+    let configuracionesGuardadas = {};
+
+    const colores = [
+        {n: "Negro Profundo (Tono muy oscuro neutro)", v: "black"},
+        {n: "Blanco Limpio (Tono muy claro neutro)", v: "white"},
+        {n: "Gris Ceniza (Tono medio oscuro neutro)", v: "#808080"},
+        {n: "Plata Brillante (Tono claro metálico)", v: "#c0c0c0"},
+        {n: "Dorado Real (Tono claro metálico cálido)", v: "#d4af37"},
+        {n: "Café Chocolate (Tono muy oscuro cálido)", v: "#3e2723"},
+        {n: "Rojo Vino (Tono oscuro cálido)", v: "#800000"},
+        {n: "Rojo Carmesí (Tono medio oscuro vibrante)", v: "#dc143c"},
+        {n: "Naranja Atardecer (Tono medio claro vibrante)", v: "#ff8c00"},
+        {n: "Amarillo Mostaza (Tono claro brillante)", v: "#ffdb58"},
+        {n: "Verde Bosque (Tono oscuro frío)", v: "#228b22"},
+        {n: "Verde Esmeralda (Tono medio claro vibrante)", v: "#50c878"},
+        {n: "Azul Marino (Tono muy oscuro frío)", v: "#000080"},
+        {n: "Azul Eléctrico (Tono medio oscuro vibrante)", v: "#007bff"},
+        {n: "Azul Cielo (Tono claro brillante frío)", v: "#87ceeb"},
+        {n: "Morado Ciruela (Tono claro suave)", v: "#dda0dd"},
+        {n: "Lila Suave (Tono muy claro pastel)", v: "#c8a2c8"},
+        {n: "Rosa Fuerte (Tono claro vibrante)", v: "#ff69b4"},
+        {n: "Rosa Pastel (Tono muy claro suave)", v: "#ffb6c1"}
+    ];
+
+    const fuentes = [
+        {n: "Georgia (Serif clásica, excelente lectura)", v: "normal Georgia, serif"},
+        {n: "Times New Roman (Serif formal y tradicional)", v: "normal 'Times New Roman', Times, serif"},
+        {n: "Arial (Palo seco moderna y limpia)", v: "normal Arial, sans-serif"},
+        {n: "Verdana (Palo seco ancha, muy legible)", v: "normal Verdana, sans-serif"},
+        {n: "Trebuchet MS (Palo seco elegante y contemporánea)", v: "normal 'Trebuchet MS', sans-serif"},
+        {n: "Courier New (Estilo máquina de escribir, letras separadas)", v: "normal 'Courier New', Courier, monospace"},
+        {n: "Impact (Muy gruesa, sugerida para textos cortos)", v: "bold Impact, sans-serif"},
+        {n: "Comic Sans MS (Estilo redondeado informal)", v: "normal 'Comic Sans MS', cursive, sans-serif"},
+        {n: "Cursiva Manuscrita (Estilo decorativo, lectura compleja en párrafos)", v: "normal cursive"}
+    ];
+
+    const scalesTitulos = { mini: 1.4, pequena: 1.8, normal: 2.4, grande: 3.2, macro: 4.8 };
+    const scalesCuerpo = { mini: 0.9, pequena: 1.2, normal: 1.5, grande: 2.2, macro: 3.5 };
+
+    let audioCtx;
+    function initAudio() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); }
+    function playTone(f, t, d) { initAudio(); const o = audioCtx.createOscillator(); const g = audioCtx.createGain(); o.type = t; o.frequency.value = f; g.gain.setValueAtTime(0.1, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + d); o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + d); }
+    function sonarBeep() { playTone(500, 'sine', 0.1); }
+    function sonarLluvia() { [523, 659, 783, 1046].forEach((f, i) => setTimeout(() => playTone(f, 'sine', 0.8), i * 150)); }
+
+    function dictarAviso(mensaje) {
+        const caja = document.getElementById('sistema-avisos');
+        caja.innerText = mensaje;
+        setTimeout(() => { caja.innerText = ''; }, 3000);
+    }
+
+    function sonarYActualizar(mensaje) {
+        sonarBeep();
+        actualizar();
+        dictarAviso(mensaje);
+    }
+
+    function llenarListas() {
+        document.querySelectorAll('.selector-color').forEach(s => {
+            colores.forEach(c => { let opt = document.createElement('option'); opt.value = c.v; opt.innerText = c.n; s.appendChild(opt); });
+        });
+        document.querySelectorAll('.selector-fuente').forEach(s => {
+            fuentes.forEach(f => { let opt = document.createElement('option'); opt.value = f.v; opt.innerText = f.n; s.appendChild(opt); });
+        });
+        
+        const guardadasStr = localStorage.getItem('jessik_configs');
+        if(guardadasStr) { configuracionesGuardadas = JSON.parse(guardadasStr); }
+        actualizarListaConfigs();
+    }
+
+    function aplicarConfiguracionPredeterminada() {
+        document.getElementById('select-fondo').value = 'white';
+        document.getElementById('color-titulo').value = 'black';
+        document.getElementById('color-cuerpo').value = 'black';
+        document.getElementById('fuente-titulo').value = 'normal Georgia, serif';
+        document.getElementById('fuente-cuerpo').value = 'normal Georgia, serif';
+        document.getElementById('tamano-titulo-select').value = 'normal';
+        document.getElementById('tamano-cuerpo-select').value = 'normal';
+        document.getElementById('select-formato').value = 'f-infinita';
+        document.getElementById('ali-h-cuerpo').value = 'left';
+        document.getElementById('ali-h-titulo').value = 'center';
+        document.getElementById('forma-firma').value = 'forma-ovalo';
+        document.getElementById('color-firma').value = 'black';
+        document.getElementById('select-grosor-margen').value = '0';
+        document.getElementById('ali-v-cuerpo').value = 'flex-start';
+        document.getElementById('efecto-titulo').value = 'ninguno';
+        document.getElementById('efecto-cuerpo').value = 'ninguno';
+        document.getElementById('marca-input').value = 'JESSIK';
+        if (imagenUsuarioActiva) { eliminarImagenUsuario(true); }
+    }
+
+    function cargarImagenUsuario(event) {
+        const archivo = event.target.files[0];
+        if(archivo) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                datosImagenActual = e.target.result;
+                imagenUsuarioActiva = true;
+                actualizar();
+                dictarAviso("Imagen cargada correctamente.");
+            }
+            reader.readAsDataURL(archivo);
+        }
+    }
+
+    function eliminarImagenUsuario(silencioso = false) {
+        document.getElementById('subir-fondo').value = "";
+        datosImagenActual = null;
+        imagenUsuarioActiva = false;
+        actualizar();
+        if (!silencioso) dictarAviso("Imagen de fondo personalizada eliminada.");
+    }
+
+    function actualizarListaConfigs() {
+        const select = document.getElementById('lista-configs');
+        select.innerHTML = '<option value="">-- Configuración inicial --</option>';
+        for(let nombre in configuracionesGuardadas) {
+            let opt = document.createElement('option');
+            opt.value = nombre; opt.innerText = nombre; select.appendChild(opt);
+        }
+    }
+
+    function guardarConfiguracion() {
+        const nombre = document.getElementById('nombre-config').value.trim();
+        if(!nombre) { dictarAviso("Error. Necesitas escribir un nombre."); return; }
+        configuracionesGuardadas[nombre] = {
+            colorTitulo: document.getElementById('color-titulo').value,
+            aliHTitulo: document.getElementById('ali-h-titulo').value,
+            fuenteTitulo: document.getElementById('fuente-titulo').value,
+            tamanoTitulo: document.getElementById('tamano-titulo-select').value,
+            efectoTitulo: document.getElementById('efecto-titulo').value,
+            colorCuerpo: document.getElementById('color-cuerpo').value,
+            aliHCuerpo: document.getElementById('ali-h-cuerpo').value,
+            fuenteCuerpo: document.getElementById('fuente-cuerpo').value,
+            tamanoCuerpo: document.getElementById('tamano-cuerpo-select').value,
+            efectoCuerpo: document.getElementById('efecto-cuerpo').value,
+            selectFondo: document.getElementById('select-fondo').value,
+            selectFormato: document.getElementById('select-formato').value,
+            aliVCuerpo: document.getElementById('ali-v-cuerpo').value,
+            selectGrosorMargen: document.getElementById('select-grosor-margen').value,
+            colorMargen: document.getElementById('color-margen').value,
+            formaFirma: document.getElementById('forma-firma').value,
+            colorFirma: document.getElementById('color-firma').value,
+            fuenteFirma: document.getElementById('fuente-firma').value,
+            imagenPersonalizada: imagenUsuarioActiva ? datosImagenActual : null
+        };
+        try {
+            localStorage.setItem('jessik_configs', JSON.stringify(configuracionesGuardadas));
+            actualizarListaConfigs();
+            document.getElementById('nombre-config').value = '';
+            dictarAviso(`Configuración ${nombre} guardada con éxito.`);
+        } catch (e) {
+            dictarAviso("Error de sistema. Espacio lleno.");
+            delete configuracionesGuardadas[nombre]; 
+        }
+    }
+
+    function cargarConfiguracion() {
+        const select = document.getElementById('lista-configs');
+        const nombre = select.value;
+        if(nombre === "") { aplicarConfiguracionPredeterminada(); actualizar(); return; }
+        if(!configuracionesGuardadas[nombre]) { dictarAviso("Error al cargar."); return; }
+        const config = configuracionesGuardadas[nombre];
+        document.getElementById('color-titulo').value = config.colorTitulo;
+        document.getElementById('ali-h-titulo').value = config.aliHTitulo;
+        document.getElementById('fuente-titulo').value = config.fuenteTitulo;
+        if(config.tamanoTitulo) document.getElementById('tamano-titulo-select').value = config.tamanoTitulo;
+        document.getElementById('efecto-titulo').value = config.efectoTitulo;
+        document.getElementById('color-cuerpo').value = config.colorCuerpo;
+        document.getElementById('ali-h-cuerpo').value = config.aliHCuerpo;
+        document.getElementById('fuente-cuerpo').value = config.fuenteCuerpo;
+        if(config.tamanoCuerpo) document.getElementById('tamano-cuerpo-select').value = config.tamanoCuerpo;
+        document.getElementById('efecto-cuerpo').value = config.efectoCuerpo;
+        document.getElementById('select-fondo').value = config.selectFondo;
+        document.getElementById('select-formato').value = config.selectFormato;
+        document.getElementById('ali-v-cuerpo').value = config.aliVCuerpo;
+        document.getElementById('select-grosor-margen').value = config.selectGrosorMargen;
+        document.getElementById('color-margen').value = config.colorMargen;
+        document.getElementById('forma-firma').value = config.formaFirma;
+        document.getElementById('color-firma').value = config.colorFirma;
+        document.getElementById('fuente-firma').value = config.fuenteFirma;
+        datosImagenActual = config.imagenPersonalizada;
+        imagenUsuarioActiva = !!datosImagenActual;
+        actualizar();
+        dictarAviso(`Configuración ${nombre} cargada.`);
+    }
+
+    function eliminarConfiguracion() {
+        const select = document.getElementById('lista-configs');
+        const nombre = select.value;
+        if(nombre === "" || !configuracionesGuardadas[nombre]) return;
+        delete configuracionesGuardadas[nombre];
+        localStorage.setItem('jessik_configs', JSON.stringify(configuracionesGuardadas));
+        actualizarListaConfigs();
+        dictarAviso(`Configuración ${nombre} eliminada.`);
+    }
+
+    function actualizar() {
+        const lienzo = document.getElementById('contenedor-imagen');
+        const titF = document.getElementById('titulo-final');
+        const txtF = document.getElementById('texto-final');
+        const marca = document.getElementById('marca-display');
+        const formato = document.getElementById('select-formato').value;
+        const fondo = document.getElementById('select-fondo').value;
+
+        lienzo.className = ''; 
+        lienzo.classList.add(formato);
+        
+        if(imagenUsuarioActiva) {
+            lienzo.style.backgroundImage = `url(${datosImagenActual})`;
+            lienzo.style.backgroundColor = 'transparent';
+        } else {
+            lienzo.style.backgroundImage = '';
+            if(fondo.startsWith('#') || fondo === 'black' || fondo === 'white') {
+                lienzo.style.backgroundColor = fondo;
+            } else { 
+                lienzo.style.backgroundColor = 'transparent'; 
+                lienzo.classList.add(fondo); 
+            }
+        }
+
+        lienzo.style.border = document.getElementById('select-grosor-margen').value + 'px solid ' + document.getElementById('color-margen').value;
+
+        const tipoTamanoTitulo = document.getElementById('tamano-titulo-select').value;
+        const tipoTamanoCuerpo = document.getElementById('tamano-cuerpo-select').value;
+        let tamanoTituloBase = scalesTitulos[tipoTamanoTitulo] || 2.4;
+        let tamanoCuerpoBase = scalesCuerpo[tipoTamanoCuerpo] || 1.5;
+
+        titF.style.fontSize = tamanoTituloBase + "rem";
+        txtF.style.fontSize = tamanoCuerpoBase + "rem";
+
+        titF.innerText = document.getElementById('titulo-input').value;
+        titF.style.display = titF.innerText ? "block" : "none";
+        titF.style.color = document.getElementById('color-titulo').value;
+        titF.style.textAlign = document.getElementById('ali-h-titulo').value;
+        const fTit = document.getElementById('fuente-titulo').value.split(' ');
+        titF.style.fontWeight = fTit[0]; titF.style.fontFamily = fTit.slice(1).join(' ');
+        titF.className = ''; titF.classList.add(document.getElementById('efecto-titulo').value);
+
+        const txtI = document.getElementById('texto-input');
+        txtF.innerText = txtI.value;
+        txtF.style.color = document.getElementById('color-cuerpo').value;
+        const fCuerpo = document.getElementById('fuente-cuerpo').value.split(' ');
+        txtF.style.fontWeight = fCuerpo[0]; txtF.style.fontFamily = fCuerpo.slice(1).join(' ');
+        txtF.style.textAlign = document.getElementById('ali-h-cuerpo').value;
+        txtF.className = ''; txtF.classList.add(document.getElementById('efecto-cuerpo').value);
+        document.getElementById('cuadro-texto').style.justifyContent = document.getElementById('ali-v-cuerpo').value;
+
+        const forma = document.getElementById('forma-firma').value;
+        let textoFirma = document.getElementById('marca-input').value;
+        if (['forma-corazon', 'forma-estrella', 'forma-nube'].includes(forma)) { textoFirma = textoFirma.substring(0, 4); }
+        marca.innerText = textoFirma;
+
+        const colorFirma = document.getElementById('color-firma').value;
+        marca.style.color = colorFirma;
+        const fFirma = document.getElementById('fuente-firma').value.split(' ');
+        marca.style.fontWeight = fFirma[0]; marca.style.fontFamily = fFirma.slice(1).join(' ');
+        marca.style.border = 'none'; marca.style.borderRadius = '0'; marca.style.backgroundImage = 'none';
+        marca.style.padding = '12px 25px';
+        const colorEncode = encodeURIComponent(colorFirma);
+
+        if (forma === 'forma-ovalo') { marca.style.border = '4px solid currentColor'; marca.style.borderRadius = '50px'; }
+        else if (forma === 'forma-rectangulo') { marca.style.border = '4px solid currentColor'; marca.style.borderRadius = '5px'; }
+        else if (forma === 'forma-circulo') { marca.style.border = '4px solid currentColor'; marca.style.borderRadius = '50%'; marca.style.aspectRatio = '1 / 1'; marca.style.padding = '15px'; }
+        else if (forma === 'forma-corazon') { marca.style.padding = '35px 25px 20px 25px'; marca.style.backgroundImage = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M 50 85 C 50 85 15 55 15 30 C 15 15 30 5 45 15 C 50 20 50 20 50 20 C 50 20 50 20 55 15 C 70 5 85 15 85 30 C 85 55 50 85 50 85 Z' fill='none' stroke='${colorEncode}' stroke-width='4'/%3E%3C/svg%3E")`; }
+        else if (forma === 'forma-estrella') { marca.style.padding = '40px 20px 20px 20px'; marca.style.backgroundImage = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='50,10 61,35 90,35 67,55 78,85 50,65 22,85 33,55 10,35 39,35' fill='none' stroke='${colorEncode}' stroke-width='4'/%3E%3C/svg%3E")`; }
+        else if (forma === 'forma-nube') { marca.style.padding = '35px 25px 20px 25px'; marca.style.backgroundImage = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M 25 70 A 20 20 0 0 1 35 35 A 25 25 0 0 1 75 40 A 15 15 0 0 1 75 70 Z' fill='none' stroke='${colorEncode}' stroke-width='4'/%3E%3C/svg%3E")`; }
+
+        let cuadro = document.getElementById('cuadro-texto');
+        let aviso = document.getElementById('aviso-desbordamiento');
+        
+        if (formato !== 'f-infinita') {
+            while (cuadro.scrollHeight > cuadro.clientHeight && tamanoCuerpoBase > 0.6) {
+                tamanoCuerpoBase -= 0.05; tamanoTituloBase -= 0.05;
+                txtF.style.fontSize = tamanoCuerpoBase + "rem"; titF.style.fontSize = tamanoTituloBase + "rem";
+            }
+            if (cuadro.scrollHeight > cuadro.clientHeight) {
+                aviso.innerText = "Aviso de distribución: El texto excede las dimensiones de esta proporción.";
+            } else { aviso.innerText = ""; }
+        } else { aviso.innerText = ""; }
+    }
+
+    function toggleAyuda() { const m = document.getElementById('modal-ayuda'); m.style.display = (m.style.display === 'flex') ? 'none' : 'flex'; }
+
+    function descargar() {
+        let errorContraste = false;
+        if(!imagenUsuarioActiva) {
+            const fondo = document.getElementById('select-fondo').value;
+            const colorCuerpo = document.getElementById('color-cuerpo').value;
+            const colorTitulo = document.getElementById('color-titulo').value;
+            if (tonosOscuros.includes(fondo) && (tonosOscuros.includes(colorCuerpo) || tonosOscuros.includes(colorTitulo))) errorContraste = true;
+            if (tonosClaros.includes(fondo) && (tonosClaros.includes(colorCuerpo) || tonosClaros.includes(colorTitulo))) errorContraste = true;
+        }
+
+        if (errorContraste) {
+            let seguir = confirm("Aviso de accesibilidad: La combinación presenta bajo contraste técnico. ¿Desea continuar?");
+            if (!seguir) { return; }
+        }
+
+        const nombre = document.getElementById('titulo-input').value || 'obra-jessik';
+        html2canvas(document.getElementById('contenedor-imagen'), { scale: 2, useCORS: true }).then(canvas => {
+            let link = document.createElement('a'); link.download = nombre + '.jpg';
+            link.href = canvas.toDataURL("image/jpeg", 0.9); link.click();
+            dictarAviso("Descarga iniciada.");
+        });
+    }
+
+    window.onload = function() {
+        llenarListas();
+        aplicarConfiguracionPredeterminada();
+        actualizar();
+    };
+</script>
+</body>
+</html>
