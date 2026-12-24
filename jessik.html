@@ -330,7 +330,7 @@
 
         <!-- PANTALLA 4: TEXTURAS, FORMATO Y MÁRGENES -->
         <div id="pantalla-4" class="pantalla-config">
-            <h2 class="seccion-titulo>"Selección de fondos</h2>
+            <h2 class="seccion-titulo">Selección de fondos</h2>
             <div class="fila-config">
                 <div class="columna-config">
                     <label for="select-fondo">Catálogo de Fondos:</label>
@@ -386,7 +386,8 @@
 
         <!--FIRMA Y SELLO -->
         <div id="pantalla-5" class="pantalla-config">
-            <h2 class=seccion-titulo"Firma y Sello</h2>
+            
+            <h2 class="seccion-titulo">Firma y Sello</h2>
             <div class="fila-config">
                 <div class="columna-config">
                     <label for="color-firma">Color del sello:</label>
@@ -409,9 +410,9 @@
                         <option value="forma-ovalo">Óvalo</option>
                         <option value="forma-rectangulo">Rectángulo</option>
                         <option value="forma-circulo">Círculo</option>
-                        <option value="forma-estrella">Estrella</option>
-                        <option value="forma-nube">Nube</option>
-                    </select>
+<option value="forma-estrella">Estrella (Máx 4 letras)</option>
+<option value="forma-nube">Nube (Máx 4 letras)</option>                       
+</select>
                 </div>
             </div>
             <label for="color-margen">Color del Margen de la Hoja (Si activaste uno):</label>
@@ -437,13 +438,14 @@
                 </div>
             </div>
             <div style="margin-top:30px;">
-                <button onclick="descargar()" style="background: var(--azul-rey); font-size:1.2rem; padding:20px; width:100%;">📥 EXPORTAR E IMAGEN DE ALTA CALIDAD</button>
+                <button onclick="descargar()" style="background: var(--azul-rey); font-size:1.2rem; padding:20px; width:100%;">📥 DESCARGAR EN IMAGEN DE ALTA CALIDAD</button>
             </div>
         </div>
 
         <!-- BARRA DE NAVEGACIÓN INFERIOR DE 3 BOTONES -->
         <div class="botones-navegacion">
             <button id="btn-atras" onclick="cambiarPantalla(-1)" class="btn-secundario" style="display:none; color:#333; background:#eee; border-color:#bbb;">Atrás</button>
+            <button id="btn-sonido" onclick="alternarSonido()" aria-pressed="true" style="background: var(--azul-rey);">Sonidos: Encendido</button>
             <button onclick="toggleAyuda()" class="btn-ayuda">Ayuda</button>
             <button id="btn-siguiente" onclick="cambiarPantalla(1)">Siguiente</button>
         </div>
@@ -454,15 +456,15 @@
 <!-- SECCIÓN DE AYUDA QUE ABSORBE LA PANTALLA COMPLETA -->
 <div id="modal-ayuda" role="dialog" aria-labelledby="ayuda-titulo">
     <div class="modal-contenido">
-        <h3 id="ayuda-titulo">📖 Manual de Ayuda y Guía de Uso — JESSIK</h3>
-        <p>¡Te damos la bienvenida a <strong>JESSIK</strong>! Esta herramienta transforma tus escritos en piezas estéticas y legibles mediante hojas secuenciales.</p>
-        <ul>
-            <li><strong>Paso 1:</strong> Digita el título y el cuerpo del texto de tus versos. El sistema cuenta con un monitor ortográfico nativo.</li>
-            <li><strong>Paso 2 y 3:</strong> Define fuentes limpias (Georgia, Verdana, Trebuchet) y efectos de grabado o relieve.</li>
-            <li><strong>Paso 4:</strong> Selecciona texturas optimizadas en contraste (Mármol, Cuero, Cielo Nocturno, Ventana Lluviosa) o monta tu propio archivo.</li>
-            <li><strong>Paso 5:</strong> Estampa tu firma envuelta en siluetas artísticas como el corazón lineal o el óvalo.</li>
-            <li><strong>Paso 6:</strong> Almacena tus plantillas favoritas en la memoria del navegador y exporta la pieza final lista para tus lectores.</li>
-        </ul>
+        <h3 id="ayuda-titulo">¡Holi! Bienvenido a JESSIK. 🎀</h3>
+        <p>Este es un generador literario accesible en el que puedes escribir de una forma más estética.</p>
+        <p>Puedes seleccionar el tipo de letra (tanto para el título como para el cuerpo del texto), el color, si quieres que tenga efecto grabado o hundido, el tamaño y hasta si quieres que el cuerpo inicie horizontalmente desde arriba o en el centro.</p>
+        <p>También me di a la tarea de generar fondos predeterminados, como un fondo acuarela o con textura de cuero. ¡PARA QUE ELIJAS ENTRE TODOS LOS QUE HAY!</p>
+        <p>Puedes subir si quieres tu propio fondo.<br>
+        <strong>Nota:</strong> No me hago responsable de la falta de contraste si tú subes una imagen, ya que si usas una de las predeterminadas la página te mandará un aviso explicando que hay un error para que puedas corregirlo.</p>
+        <p>Lo mejor de todo es que puedes firmar. Hay sellos predeterminados, como un corazoncito, una nube o un óvalo, para que dentro puedas poner tus iniciales o algo que te identifique.</p>
+        <p>Y va, para que este manual no se haga larguísimo, te invito a explorar la página por tu cuenta.</p>
+        <p><strong>Nota:</strong> No soy programadora, así que no prometo darle mantenimiento constante debido a mis estudios y demás, pero espero que disfrutes tanto como yo mi creación. 💙</p>
         <button onclick="toggleAyuda()" style="background: var(--azul-rey); color:white; width:100%; padding:14px; border-radius:10px; border:none; margin-top:20px; font-weight:bold;">Regresar al Libro</button>
     </div>
 </div>
@@ -475,6 +477,31 @@
     let imagenUsuarioActiva = false;
     let datosImagenActual = null;
     let configuracionesGuardadas = {};
+    let yaSonoDesbordamiento = false;
+
+    let sonidoActivo = localStorage.getItem('jessik_sonido') !== 'off';
+    const rutaSonidos = 'JessikSounds/';
+    function actualizarBotonSonido() {
+        const btn = document.getElementById('btn-sonido');
+        if (!btn) return;
+        btn.innerText = sonidoActivo ? 'Sonidos: Encendido' : 'Sonidos: Apagado';
+        btn.setAttribute('aria-pressed', sonidoActivo ? 'true' : 'false');
+    }
+    function alternarSonido() {
+        sonidoActivo = !sonidoActivo;
+        localStorage.setItem('jessik_sonido', sonidoActivo ? 'on' : 'off');
+        actualizarBotonSonido();
+        dictarAviso(sonidoActivo ? 'Sonidos encendidos.' : 'Sonidos apagados.');
+    }
+    function reproducirSonido(archivo) {
+        if (!sonidoActivo) return;
+        try {
+            const audio = new Audio(rutaSonidos + encodeURIComponent(archivo));
+            audio.volume = 0.35;
+            audio.currentTime = 0;
+            audio.play().catch(() => {});
+        } catch (e) {}
+    }
 
     const colores = [
         {n: "Negro Profundo", v: "black"},
@@ -501,6 +528,7 @@
     const scalesCuerpo = { mini: 0.9, pequena: 1.2, normal: 1.5, grande: 2.2, macro: 3.5 };
 
     function cambiarPantalla(direccion) {
+        reproducirSonido(direccion > 0 ? 'TitleRight.ogg' : 'TitleLeft.ogg');
         document.getElementById(`pantalla-${pantallaActual}`).classList.remove('activa');
         pantallaActual += direccion;
         document.getElementById(`pantalla-${pantallaActual}`).classList.add('activa');
@@ -560,6 +588,7 @@
                 datosImagenActual = e.target.result;
                 imagenUsuarioActiva = true;
                 actualizar();
+                reproducirSonido('LoadImage.ogg');
                 dictarAviso("Imagen externa cargada correctamente.");
             }
             reader.readAsDataURL(archivo);
@@ -571,7 +600,10 @@
         datosImagenActual = null;
         imagenUsuarioActiva = false;
         actualizar();
-        if (!silencioso) dictarAviso("Imagen externa eliminada.");
+        if (!silencioso) {
+            reproducirSonido('UnloadImage.ogg');
+            dictarAviso("Imagen externa eliminada.");
+        }
     }
 
     function activarCampoGuardar() {
@@ -590,7 +622,7 @@
 
     function guardarConfiguracion() {
         const nombre = document.getElementById('nombre-config').value.trim();
-        if(!nombre) { dictarAviso("Error. Escriba un nombre válido."); return; }
+        if(!nombre) { reproducirSonido('TitleMacro.ogg'); dictarAviso("Error. Escriba un nombre válido."); return; }
         configuracionesGuardadas[nombre] = {
             colorTitulo: document.getElementById('color-titulo').value,
             aliHTitulo: document.getElementById('ali-h-titulo').value,
@@ -617,8 +649,10 @@
             actualizarListaConfigs();
             document.getElementById('nombre-config').value = '';
             document.getElementById('contenedor-nombre-config').style.display = 'none';
+            reproducirSonido('SabePreset.ogg');
             dictarAviso(`Plantilla ${nombre} guardada con éxito.`);
         } catch (e) {
+            reproducirSonido('TitleMacro.ogg');
             dictarAviso("Error. Espacio de memoria lleno.");
             delete configuracionesGuardadas[nombre]; 
         }
@@ -652,16 +686,18 @@
         datosImagenActual = config.imagenPersonalizada;
         imagenUsuarioActiva = !!datosImagenActual;
         actualizar();
+        reproducirSonido('BaggroundChange.ogg');
         dictarAviso(`Plantilla ${nombre} cargada.`);
     }
 
     function eliminarConfiguracion() {
         const select = document.getElementById('lista-configs');
         const nombre = select.value;
-        if(nombre === "" || !configuracionesGuardadas[nombre]) { dictarAviso("Seleccione una plantilla válida."); return; }
+        if(nombre === "" || !configuracionesGuardadas[nombre]) { reproducirSonido('TitleMacro.ogg'); dictarAviso("Seleccione una plantilla válida."); return; }
         delete configuracionesGuardadas[nombre];
         localStorage.setItem('jessik_configs', JSON.stringify(configuracionesGuardadas));
         actualizarListaConfigs();
+        reproducirSonido('DeletePreset.ogg');
         dictarAviso(`Plantilla ${nombre} eliminada.`);
     }
 
@@ -745,15 +781,18 @@
                 txtF.style.fontSize = tamanoCuerpoBase + "rem"; titF.style.fontSize = tamanoTituloBase + "rem";
             }
             if (cuadro.scrollHeight > cuadro.clientHeight) {
+                if (!yaSonoDesbordamiento) { reproducirSonido('TitleMacro.ogg'); yaSonoDesbordamiento = true; }
                 aviso.innerText = "Aviso de distribución: El texto excede la proporción actual.";
-            } else { aviso.innerText = ""; }
-        } else { aviso.innerText = ""; }
+            } else { yaSonoDesbordamiento = false; aviso.innerText = ""; }
+        } else { yaSonoDesbordamiento = false; aviso.innerText = ""; }
     }
 
     function toggleAyuda() { 
+        reproducirSonido('forward.ogg');
         const m = document.getElementById('modal-ayuda'); 
         m.style.display = (m.style.display === 'flex') ? 'none' : 'flex'; 
         if(m.style.display === 'flex') {
+            setTimeout(() => reproducirSonido('helpbook.ogg'), 250);
             document.getElementById('ayuda-titulo').focus();
             dictarAviso("Abierto manual de ayuda.");
         } else {
@@ -772,6 +811,7 @@
         }
 
         if (errorContraste) {
+            reproducirSonido('TitleMacro.ogg');
             let seguir = confirm("Aviso de accesibilidad: La combinación presenta bajo contraste técnico. ¿Desea continuar?");
             if (!seguir) { return; }
         }
@@ -780,12 +820,41 @@
         html2canvas(document.getElementById('contenedor-imagen'), { scale: 2, useCORS: true }).then(canvas => {
             let link = document.createElement('a'); link.download = nombre + '.jpg';
             link.href = canvas.toDataURL("image/jpeg", 0.9); link.click();
+            reproducirSonido('download.ogg');
             dictarAviso("Descarga iniciada correctamente.");
         });
     }
 
+    // Sonidos al cambiar opciones en los menús
+    ['fuente-titulo', 'color-titulo', 'tamano-titulo-select', 'ali-h-titulo', 'efecto-titulo'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('change', () => reproducirSonido('generic bubble.ogg'));
+    });
+
+    ['fuente-cuerpo', 'color-cuerpo', 'tamano-cuerpo-select', 'ali-h-cuerpo', 'efecto-cuerpo'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('change', () => reproducirSonido('BodyFonthChange.ogg'));
+    });
+
+    const selFondo = document.getElementById('select-fondo');
+    if (selFondo) selFondo.addEventListener('change', () => reproducirSonido('SpatialEffect.ogg'));
+
+    const selFormato = document.getElementById('select-formato');
+    if (selFormato) selFormato.addEventListener('change', () => reproducirSonido('back.ogg'));
+
+    const selAliV = document.getElementById('ali-v-cuerpo');
+    if (selAliV) selAliV.addEventListener('change', () => {
+        reproducirSonido(selAliV.value === 'flex-start' ? 'TitleBig.ogg' : 'TitleCenter.ogg');
+    });
+
+    ['color-firma', 'fuente-firma', 'forma-firma', 'color-margen', 'select-grosor-margen'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('change', () => reproducirSonido('TitleNormal.ogg'));
+    });
+
     window.onload = function() {
         llenarListas();
+        actualizarBotonSonido();
         aplicarConfiguracionPredeterminada();
         actualizar();
     };
