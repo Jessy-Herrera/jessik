@@ -245,7 +245,7 @@
 
         <!-- PANTALLA 1: ENTRADA DEL MANUSCRITO -->
         <div id="pantalla-1" class="pantalla-config activa">
-            <h2 class="seccion-titulo">Contenido Literario</h2>
+            <h2 class="seccion-titulo" tabindex="-1">Contenido Literario</h2>
             <label for="titulo-input">Título de la Obra (Opcional):</label>
             <input type="text" id="titulo-input" oninput="actualizar()" placeholder="Escribe el título...">
 
@@ -256,7 +256,7 @@
 
         <!-- PANTALLA 2: CONFIGURACIÓN DEL TÍTULO -->
         <div id="pantalla-2" class="pantalla-config">
-            <h2 class="seccion-titulo">Estilo del Título</h2>
+            <h2 class="seccion-titulo" tabindex="-1">Estilo del Título</h2>
             <div class="fila-config">
                 <div class="columna-config">
                     <label for="fuente-titulo">Tipo de letra:</label>
@@ -293,7 +293,7 @@
 
         <!-- PANTALLA 3: CONFIGURACIÓN DEL CUERPO -->
         <div id="pantalla-3" class="pantalla-config">
-            <h2 class="seccion-titulo">Estilo del Cuerpo</h2>
+            <h2 class="seccion-titulo" tabindex="-1">Estilo del Cuerpo</h2>
             <div class="fila-config">
                 <div class="columna-config">
                     <label for="fuente-cuerpo">Tipo de letra:</label>
@@ -330,7 +330,7 @@
 
         <!-- PANTALLA 4: TEXTURAS, FORMATO Y MÁRGENES -->
         <div id="pantalla-4" class="pantalla-config">
-            <h2 class="seccion-titulo">Selección de fondos</h2>
+            <h2 class="seccion-titulo" tabindex="-1">Selección de fondos</h2>
             <div class="fila-config">
                 <div class="columna-config">
                     <label for="select-fondo">Catálogo de Fondos:</label>
@@ -387,7 +387,7 @@
         <!--FIRMA Y SELLO -->
         <div id="pantalla-5" class="pantalla-config">
             
-            <h2 class="seccion-titulo">Firma y Sello</h2>
+            <h2 class="seccion-titulo" tabindex="-1">Firma y Sello</h2>
             <div class="fila-config">
                 <div class="columna-config">
                     <label for="color-firma">Color del sello:</label>
@@ -421,7 +421,7 @@
 
         <!-- PANTALLA 6: BIBLIOTECA Y EXPORTACIÓN -->
         <div id="pantalla-6" class="pantalla-config">
-            <h2 class="seccion-titulo">Descarga y configuraciones</h2>
+            <h2 class="seccion-titulo" tabindex="-1">Descarga y configuraciones</h2>
             <div class="fila-config">
                 <div class="columna-config">
                     <button onclick="activarCampoGuardar()" style="background: var(--azul-rey);">Guardar configuración actual</button>
@@ -446,7 +446,7 @@
         <div class="botones-navegacion">
             <button id="btn-atras" onclick="cambiarPantalla(-1)" class="btn-secundario" style="display:none; color:#333; background:#eee; border-color:#bbb;">Atrás</button>
             <button id="btn-sonido" onclick="alternarSonido()" aria-pressed="true" style="background: var(--azul-rey);">Sonidos: Encendido</button>
-            <button onclick="toggleAyuda()" class="btn-ayuda">Ayuda</button>
+            <button id="btn-ayuda" onclick="toggleAyuda()" class="btn-ayuda">Ayuda</button>
             <button id="btn-siguiente" onclick="cambiarPantalla(1)">Siguiente</button>
         </div>
 
@@ -456,7 +456,7 @@
 <!-- SECCIÓN DE AYUDA QUE ABSORBE LA PANTALLA COMPLETA -->
 <div id="modal-ayuda" role="dialog" aria-labelledby="ayuda-titulo">
     <div class="modal-contenido">
-        <h3 id="ayuda-titulo">¡Holi! Bienvenido a JESSIK. 🎀</h3>
+        <h3 id="ayuda-titulo" tabindex="-1">¡Holi! Bienvenido a JESSIK. 🎀</h3>
         <p>Este es un generador literario accesible en el que puedes escribir de una forma más estética.</p>
         <p>Puedes seleccionar el tipo de letra (tanto para el título como para el cuerpo del texto), el color, si quieres que tenga efecto grabado o hundido, el tamaño y hasta si quieres que el cuerpo inicie horizontalmente desde arriba o en el centro.</p>
         <p>También me di a la tarea de generar fondos predeterminados, como un fondo acuarela o con textura de cuero. ¡PARA QUE ELIJAS ENTRE TODOS LOS QUE HAY!</p>
@@ -465,6 +465,22 @@
         <p>Lo mejor de todo es que puedes firmar. Hay sellos predeterminados, como un corazoncito, una nube o un óvalo, para que dentro puedas poner tus iniciales o algo que te identifique.</p>
         <p>Y va, para que este manual no se haga larguísimo, te invito a explorar la página por tu cuenta.</p>
         <p><strong>Nota:</strong> No soy programadora, así que no prometo darle mantenimiento constante debido a mis estudios y demás, pero espero que disfrutes tanto como yo mi creación. 💙</p>
+        <h4>Atajos de teclado</h4>
+        <ul>
+            <li><strong>Alt + Flecha derecha:</strong> Siguiente pantalla.</li>
+            <li><strong>Alt + Flecha izquierda:</strong> Pantalla anterior.</li>
+            <li><strong>Alt + A:</strong> Abrir o cerrar este manual de ayuda.</li>
+            <li><strong>Escape (Esc):</strong> Cerrar el manual de ayuda.</li>
+            <li><strong>Alt + S:</strong> Encender o apagar los sonidos.</li>
+            <li><strong>CTRL + Alt + T:</strong> Ir al título de la obra (Pantalla 1).</li>
+            <li><strong>Alt + C:</strong> Ir al cuerpo del texto (Pantalla 1).</li>
+            <li><strong>Alt + I:</strong> Subir imagen externa (Pantalla 4).</li>
+            <li><strong>Alt + Q:</strong> Quitar imagen externa (Pantalla 4).</li>
+            <li><strong>Alt + G:</strong> Guardar configuración actual (Pantalla 6).</li>
+            <li><strong>Alt + E:</strong> Eliminar configuración seleccionada (Pantalla 6).</li>
+            <li><strong>Alt + D:</strong> Descargar imagen final.</li>
+            <li><strong>Alt + L:</strong> Limpiar todo JESSIK (texto y selecciones).</li>
+        </ul>
         <button onclick="toggleAyuda()" style="background: var(--azul-rey); color:white; width:100%; padding:14px; border-radius:10px; border:none; margin-top:20px; font-weight:bold;">Regresar al Libro</button>
     </div>
 </div>
@@ -527,17 +543,29 @@
     const scalesTitulos = { mini: 1.4, pequena: 1.8, normal: 2.4, grande: 3.2, macro: 4.8 };
     const scalesCuerpo = { mini: 0.9, pequena: 1.2, normal: 1.5, grande: 2.2, macro: 3.5 };
 
+    function irAPantalla(numero) {
+        if (numero < 1 || numero > 6) return;
+        if (numero !== pantallaActual) {
+            cambiarPantalla(numero - pantallaActual);
+        }
+    }
+
     function cambiarPantalla(direccion) {
+        const destino = pantallaActual + direccion;
+        if (destino < 1 || destino > 6) return;
         reproducirSonido(direccion > 0 ? 'TitleRight.ogg' : 'TitleLeft.ogg');
         document.getElementById(`pantalla-${pantallaActual}`).classList.remove('activa');
-        pantallaActual += direccion;
+        pantallaActual = destino;
         document.getElementById(`pantalla-${pantallaActual}`).classList.add('activa');
 
         document.getElementById('btn-atras').style.display = (pantallaActual === 1) ? 'none' : 'block';
         document.getElementById('btn-siguiente').style.display = (pantallaActual === 6) ? 'none' : 'block';
 
-        const h2Texto = document.querySelector(`#pantalla-${pantallaActual} h2`).innerText;
-        dictarAviso(`Mostrando ${h2Texto}`);
+        const h2 = document.querySelector(`#pantalla-${pantallaActual} h2`);
+        if (h2) {
+            h2.focus();
+            dictarAviso(`Mostrando ${h2.innerText}`);
+        }
     }
 
     function dictarAviso(mensaje) {
@@ -578,6 +606,15 @@
         document.getElementById('efecto-cuerpo').value = 'ninguno';
         document.getElementById('marca-input').value = 'J.H';
         if (imagenUsuarioActiva) { eliminarImagenUsuario(true); }
+    }
+
+    function limpiarJessik() {
+        document.getElementById('titulo-input').value = '';
+        document.getElementById('texto-input').value = '';
+        aplicarConfiguracionPredeterminada();
+        actualizar();
+        irAPantalla(1);
+        dictarAviso("JESSIK limpio. Listo para una nueva obra.");
     }
 
     function cargarImagenUsuario(event) {
@@ -794,8 +831,10 @@
         if(m.style.display === 'flex') {
             setTimeout(() => reproducirSonido('helpbook.ogg'), 250);
             document.getElementById('ayuda-titulo').focus();
-            dictarAviso("Abierto manual de ayuda.");
+            dictarAviso("Manual de ayuda abierto. Pulsa Esc para cerrar.");
         } else {
+            const btnAyuda = document.getElementById('btn-ayuda');
+            if (btnAyuda) btnAyuda.focus();
             dictarAviso("Manual de ayuda cerrado.");
         }
     }
@@ -816,14 +855,76 @@
             if (!seguir) { return; }
         }
 
+        const limpiarDespues = confirm("¿Quieres limpiar JESSIK? (Esta acción eliminará tu texto y tus selecciones después de descargar)");
+
         const nombre = document.getElementById('titulo-input').value || 'obra-jessik';
         html2canvas(document.getElementById('contenedor-imagen'), { scale: 2, useCORS: true }).then(canvas => {
             let link = document.createElement('a'); link.download = nombre + '.jpg';
             link.href = canvas.toDataURL("image/jpeg", 0.9); link.click();
             reproducirSonido('download.ogg');
-            dictarAviso("Descarga iniciada correctamente.");
+            if (limpiarDespues) {
+                limpiarJessik();
+            } else {
+                dictarAviso("Descarga iniciada correctamente.");
+            }
         });
     }
+
+    // Atajos de teclado
+    document.addEventListener('keydown', function(e) {
+        const modalAbierto = document.getElementById('modal-ayuda').style.display === 'flex';
+        if (e.key === 'Escape' && modalAbierto) {
+            e.preventDefault();
+            toggleAyuda();
+            return;
+        }
+        if (!e.altKey) return;
+
+        const tecla = e.key.toLowerCase();
+        if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            cambiarPantalla(1);
+        } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            cambiarPantalla(-1);
+        } else if (tecla === 'a') {
+            e.preventDefault();
+            toggleAyuda();
+        } else if (tecla === 's') {
+            e.preventDefault();
+            alternarSonido();
+        } else if (tecla === 't') {
+            e.preventDefault();
+            irAPantalla(1);
+            document.getElementById('titulo-input').focus();
+        } else if (tecla === 'c') {
+            e.preventDefault();
+            irAPantalla(1);
+            document.getElementById('texto-input').focus();
+        } else if (tecla === 'i') {
+            e.preventDefault();
+            irAPantalla(4);
+            document.getElementById('subir-fondo').click();
+        } else if (tecla === 'q') {
+            e.preventDefault();
+            eliminarImagenUsuario();
+        } else if (tecla === 'g') {
+            e.preventDefault();
+            irAPantalla(6);
+            activarCampoGuardar();
+            document.getElementById('nombre-config').focus();
+        } else if (tecla === 'e') {
+            e.preventDefault();
+            irAPantalla(6);
+            eliminarConfiguracion();
+        } else if (tecla === 'd') {
+            e.preventDefault();
+            descargar();
+        } else if (tecla === 'l') {
+            e.preventDefault();
+            limpiarJessik();
+        }
+    });
 
     // Sonidos al cambiar opciones en los menús
     ['fuente-titulo', 'color-titulo', 'tamano-titulo-select', 'ali-h-titulo', 'efecto-titulo'].forEach(id => {
