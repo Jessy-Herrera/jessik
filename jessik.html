@@ -143,6 +143,10 @@
             margin-top: auto; 
             padding-top: 20px;
         }
+        #btn-atras { order: 1; }
+        #btn-sonido { order: 2; }
+        #btn-ayuda { order: 3; }
+        #btn-siguiente { order: 4; }
         button { 
             flex: 1; 
             padding: 14px; 
@@ -200,6 +204,8 @@
         .fondo-acuarela { background-color: #fff; background-image: url('Fondos/acuarela.png') !important; }
         .fondo-nocturno { background-color: #0d1b2a; background-image: url('Fondos/cielonocturno.png') !important; }
         .fondo-lluvia { background-color: #22333b; background-image: url('Fondos/ventanalluviosa.png') !important; }
+        .fondo-nieve { background-color: #1f4068; background-image: url('Fondos/nieve.png') !important; }
+        .fondo-arena { background-color: #f0e6d2; background-image: url('Fondos/arena.png') !important; }
 
         .efecto-grabado { text-shadow: -1px -2px 2px rgba(0,0,0,0.7), 1px 1px 1px rgba(255,255,255,0.2); }
         .efecto-relieve { text-shadow: 1px 2px 3px rgba(0,0,0,0.7), -1px -1px 2px rgba(255,255,255,0.3); }
@@ -337,17 +343,25 @@
                     <select id="select-fondo" onchange="actualizar()">
                         <optgroup label="Lienzos Claros">
                             <option value="white">Blanco Limpio Sólido</option>
+                            <option value="#faf3e0">Crema Suave / Marfil Sólido</option>
+                            <option value="#fde4ec">Rosa Pastel Claro Sólido</option>
+                            <option value="#e3f2fd">Azul Cielo Suave Sólido</option>
                             <option value="fondo-antiguo">Carta Envejecida</option>
                             <option value="fondo-marmol">Mármol</option>
                             <option value="fondo-acuarela">Acuarela Pastel</option>
+                            <option value="fondo-arena">Arena con Conchitas</option>
                         </optgroup>
                         <optgroup label="Lienzos Oscuros">
                             <option value="black">Negro Profundo Sólido</option>
                             <option value="#3e2723">Café Chocolate Sólido</option>
                             <option value="#800000">Rojo Vino Sólido</option>
+                            <option value="#0b1d3a">Azul Marino Profundo Sólido</option>
+                            <option value="#1b3a2b">Verde Bosque Oscuro Sólido</option>
+                            <option value="#2e1a36">Morado Berenjena / Ciruela Sólido</option>
                             <option value="fondo-cuero">Cuero marrón</option>
                             <option value="fondo-nocturno">Cielo Nocturno</option>
                             <option value="fondo-lluvia">Ventana Lluviosa</option>
+                            <option value="fondo-nieve">Nieve Invernal</option>
                         </optgroup>
                     </select>
                 </div>
@@ -442,12 +456,12 @@
             </div>
         </div>
 
-        <!-- BARRA DE NAVEGACIÓN INFERIOR DE 3 BOTONES -->
+        <!-- BARRA DE NAVEGACIÓN INFERIOR (ORDEN ACCESIBLE EN HTML, ORDEN VISUAL POR CSS) -->
         <div class="botones-navegacion">
             <button id="btn-atras" onclick="cambiarPantalla(-1)" class="btn-secundario" style="display:none; color:#333; background:#eee; border-color:#bbb;">Atrás</button>
+            <button id="btn-siguiente" onclick="cambiarPantalla(1)">Siguiente</button>
             <button id="btn-sonido" onclick="alternarSonido()" aria-pressed="true" style="background: var(--azul-rey);">Sonidos: Encendido</button>
             <button id="btn-ayuda" onclick="toggleAyuda()" class="btn-ayuda">Ayuda</button>
-            <button id="btn-siguiente" onclick="cambiarPantalla(1)">Siguiente</button>
         </div>
 
     </div>
@@ -467,27 +481,26 @@
         <p><strong>Nota:</strong> No soy programadora, así que no prometo darle mantenimiento constante debido a mis estudios y demás, pero espero que disfrutes tanto como yo mi creación. 💙</p>
         <h4>Atajos de teclado</h4>
         <ul>
-            <li><strong>Alt + Flecha derecha:</strong> Siguiente pantalla.</li>
-            <li><strong>Alt + Flecha izquierda:</strong> Pantalla anterior.</li>
-            <li><strong>Alt + A:</strong> Abrir o cerrar este manual de ayuda.</li>
+            <li><strong>Alt + 1 al 6:</strong> Ir directamente a la pantalla del 1 al 6.</li>
+            <li><strong>Ctrl + Alt + A:</strong> Abrir o cerrar este manual de ayuda.</li>
             <li><strong>Escape (Esc):</strong> Cerrar el manual de ayuda.</li>
-            <li><strong>Alt + S:</strong> Encender o apagar los sonidos.</li>
-            <li><strong>CTRL + Alt + T:</strong> Ir al título de la obra (Pantalla 1).</li>
-            <li><strong>Alt + C:</strong> Ir al cuerpo del texto (Pantalla 1).</li>
-            <li><strong>Alt + I:</strong> Subir imagen externa (Pantalla 4).</li>
-            <li><strong>Alt + Q:</strong> Quitar imagen externa (Pantalla 4).</li>
-            <li><strong>Alt + G:</strong> Guardar configuración actual (Pantalla 6).</li>
-            <li><strong>Alt + E:</strong> Eliminar configuración seleccionada (Pantalla 6).</li>
-            <li><strong>Alt + D:</strong> Descargar imagen final.</li>
-            <li><strong>Alt + L:</strong> Limpiar todo JESSIK (texto y selecciones).</li>
+            <li><strong>Ctrl + Alt + S:</strong> Encender o apagar los sonidos.</li>
+            <li><strong>Ctrl + Alt + T:</strong> Ir al título de la obra (Pantalla 1).</li>
+            <li><strong>Ctrl + Alt + C:</strong> Ir al cuerpo del texto (Pantalla 1).</li>
+            <li><strong>Ctrl + Alt + I:</strong> Subir imagen externa (Pantalla 4).</li>
+            <li><strong>Ctrl + Alt + Q:</strong> Quitar imagen externa (Pantalla 4).</li>
+            <li><strong>Ctrl + Alt + G:</strong> Guardar configuración actual (Pantalla 6).</li>
+            <li><strong>Ctrl + Alt + E:</strong> Eliminar configuración seleccionada (Pantalla 6).</li>
+            <li><strong>Ctrl + Alt + D:</strong> Descargar imagen final.</li>
+            <li><strong>Ctrl + Alt + L:</strong> Limpiar todo JESSIK (texto y selecciones).</li>
         </ul>
         <button onclick="toggleAyuda()" style="background: var(--azul-rey); color:white; width:100%; padding:14px; border-radius:10px; border:none; margin-top:20px; font-weight:bold;">Regresar al Libro</button>
     </div>
 </div>
 
 <script>
-    const tonosOscuros = ["black", "#3e2723", "#800000", "fondo-cuero", "fondo-nocturno", "fondo-lluvia"];
-    const tonosClaros = ["white", "fondo-antiguo", "fondo-marmol", "fondo-acuarela"];
+    const tonosOscuros = ["black", "#3e2723", "#800000", "#0b1d3a", "#1b3a2b", "#2e1a36", "fondo-cuero", "fondo-nocturno", "fondo-lluvia", "fondo-nieve"];
+    const tonosClaros = ["white", "#faf3e0", "#fde4ec", "#e3f2fd", "fondo-antiguo", "fondo-marmol", "fondo-acuarela", "fondo-arena"];
     
     let pantallaActual = 1;
     let imagenUsuarioActiva = false;
@@ -532,12 +545,17 @@
     ];
 
     const fuentes = [
-        {n: "Georgia (Serif clásica)", v: "normal Georgia, serif"},
-        {n: "Times New Roman (Serif tradicional)", v: "normal 'Times New Roman', serif"},
-        {n: "Arial (Palo seco moderna)", v: "normal Arial, sans-serif"},
-        {n: "Verdana (Palo seco muy legible)", v: "normal Verdana, sans-serif"},
-        {n: "Trebuchet MS (Palo seco elegante)", v: "normal 'Trebuchet MS', sans-serif"},
-        {n: "Courier New (Máquina de escribir)", v: "normal 'Courier New', monospace"}
+        {n: "Georgia (Serif clásica, ideal para lectura)", v: "normal Georgia, serif"},
+        {n: "Georgia Cursiva (Serif inclinada, tono poético y romántico)", v: "italic Georgia, serif"},
+        {n: "Times New Roman (Serif tradicional, formal)", v: "normal 'Times New Roman', serif"},
+        {n: "Palatino Linotype (Serif literaria, estilo libro impreso)", v: "normal 'Palatino Linotype', 'Book Antiqua', Palatino, serif"},
+        {n: "Garamond (Serif fina y elegante, ideal para poesía)", v: "normal Garamond, serif"},
+        {n: "Arial (Palo seco moderna y sencilla)", v: "normal Arial, sans-serif"},
+        {n: "Verdana (Palo seco ancha, muy legible)", v: "normal Verdana, sans-serif"},
+        {n: "Trebuchet MS (Palo seco estilizada y fresca)", v: "normal 'Trebuchet MS', sans-serif"},
+        {n: "Segoe UI (Palo seco limpia, ideal para comunicados)", v: "normal 'Segoe UI', sans-serif"},
+        {n: "Courier New (Máquina de escribir clásica)", v: "normal 'Courier New', monospace"},
+        {n: "Lucida Console (Máquina de escribir compacta y recta)", v: "normal 'Lucida Console', monospace"}
     ];
 
     const scalesTitulos = { mini: 1.4, pequena: 1.8, normal: 2.4, grande: 3.2, macro: 4.8 };
@@ -553,6 +571,12 @@
     function cambiarPantalla(direccion) {
         const destino = pantallaActual + direccion;
         if (destino < 1 || destino > 6) return;
+        if (pantallaActual === 1 && direccion > 0 && document.getElementById('texto-input').value.trim() === '') {
+            reproducirSonido('TitleMacro.ogg');
+            dictarAviso("Por favor, escribe algo en el cuerpo del texto antes de continuar.");
+            document.getElementById('texto-input').focus();
+            return;
+        }
         reproducirSonido(direccion > 0 ? 'TitleRight.ogg' : 'TitleLeft.ogg');
         document.getElementById(`pantalla-${pantallaActual}`).classList.remove('activa');
         pantallaActual = destino;
@@ -777,14 +801,18 @@
         titF.style.color = document.getElementById('color-titulo').value;
         titF.style.textAlign = document.getElementById('ali-h-titulo').value;
         const fTit = document.getElementById('fuente-titulo').value.split(' ');
-        titF.style.fontWeight = fTit[0]; titF.style.fontFamily = fTit.slice(1).join(' ');
+        titF.style.fontStyle = (fTit[0] === 'italic') ? 'italic' : 'normal';
+        titF.style.fontWeight = (fTit[0] === 'italic') ? 'normal' : fTit[0];
+        titF.style.fontFamily = fTit.slice(1).join(' ');
         titF.className = ''; titF.classList.add(document.getElementById('efecto-titulo').value);
 
         const txtI = document.getElementById('texto-input');
         txtF.innerText = txtI.value;
         txtF.style.color = document.getElementById('color-cuerpo').value;
         const fCuerpo = document.getElementById('fuente-cuerpo').value.split(' ');
-        txtF.style.fontWeight = fCuerpo[0]; txtF.style.fontFamily = fCuerpo.slice(1).join(' ');
+        txtF.style.fontStyle = (fCuerpo[0] === 'italic') ? 'italic' : 'normal';
+        txtF.style.fontWeight = (fCuerpo[0] === 'italic') ? 'normal' : fCuerpo[0];
+        txtF.style.fontFamily = fCuerpo.slice(1).join(' ');
         txtF.style.textAlign = document.getElementById('ali-h-cuerpo').value;
         txtF.className = ''; txtF.classList.add(document.getElementById('efecto-cuerpo').value);
         document.getElementById('cuadro-texto').style.justifyContent = document.getElementById('ali-v-cuerpo').value;
@@ -797,7 +825,9 @@
         const colorFirma = document.getElementById('color-firma').value;
         marca.style.color = colorFirma;
         const fFirma = document.getElementById('fuente-firma').value.split(' ');
-        marca.style.fontWeight = fFirma[0]; marca.style.fontFamily = fFirma.slice(1).join(' ');
+        marca.style.fontStyle = (fFirma[0] === 'italic') ? 'italic' : 'normal';
+        marca.style.fontWeight = (fFirma[0] === 'italic') ? 'normal' : fFirma[0];
+        marca.style.fontFamily = fFirma.slice(1).join(' ');
         marca.style.border = 'none'; marca.style.borderRadius = '0'; marca.style.backgroundImage = 'none';
         marca.style.padding = '10px 22px';
         const colorEncode = encodeURIComponent(colorFirma);
@@ -840,6 +870,14 @@
     }
 
     function descargar() {
+        if (document.getElementById('texto-input').value.trim() === '') {
+            reproducirSonido('TitleMacro.ogg');
+            dictarAviso("Por favor, escribe algo en el cuerpo del texto antes de descargar.");
+            irAPantalla(1);
+            document.getElementById('texto-input').focus();
+            return;
+        }
+
         let errorContraste = false;
         if(!imagenUsuarioActiva) {
             const fondo = document.getElementById('select-fondo').value;
@@ -878,16 +916,18 @@
             toggleAyuda();
             return;
         }
-        if (!e.altKey) return;
+
+        // Alt + 1 al 6 para ir directo a cada pantalla
+        if (e.altKey && !e.ctrlKey && e.key >= '1' && e.key <= '6') {
+            e.preventDefault();
+            irAPantalla(parseInt(e.key, 10));
+            return;
+        }
+
+        if (!e.ctrlKey || !e.altKey) return;
 
         const tecla = e.key.toLowerCase();
-        if (e.key === 'ArrowRight') {
-            e.preventDefault();
-            cambiarPantalla(1);
-        } else if (e.key === 'ArrowLeft') {
-            e.preventDefault();
-            cambiarPantalla(-1);
-        } else if (tecla === 'a') {
+        if (tecla === 'a') {
             e.preventDefault();
             toggleAyuda();
         } else if (tecla === 's') {
