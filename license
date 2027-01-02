@@ -1,0 +1,168 @@
+LICENCIA DE USO DE JESSIK
+Generador Literario Accesible
+
+Versión 1.0
+© Jessy Herrera. Todos los derechos reservados, salvo los permisos
+expresamente concedidos en este documento y las licencias de terceros.
+
+Sitio oficial: https://jessy-herrera.github.io/jessik/jessik.html
+Repositorio: https://github.com/Jessy-Herrera/jessik
+
+1. OBJETO Y ALCANCE
+JESSIK es una herramienta de creación y diseño literario accesible que
+permite escribir, personalizar y exportar obras en formato de imagen.
+Esta licencia regula el uso del programa y de los materiales originales
+sobre los que Jessy Herrera (en adelante, la titular) posee derechos o
+facultades suficientes para conceder los permisos aquí previstos.
+Comprende el código fuente HTML, CSS y JavaScript, la interfaz, los
+componentes de diseño, los textos de ayuda, la documentación, los
+recursos gráficos, los fondos, las formas de los sellos, los sonidos,
+el logotipo y demás elementos propios de JESSIK, incluidas las
+actualizaciones que se publiquen bajo esta licencia.
+JESSIK es software propietario de uso gratuito. La disponibilidad
+pública de su código no implica que sea software de código abierto,
+que pertenezca al dominio público ni que exista autorización general
+para modificarlo, redistribuirlo o comercializarlo.
+2. PERMISOS DE USO DEL PROGRAMA
+La titular concede una licencia gratuita, no exclusiva, de alcance
+mundial y no transferible para acceder a JESSIK y utilizar sus funciones
+a través de la versión oficial o de otra distribución autorizada.
+Se permite su uso para fines personales, educativos, profesionales y
+comerciales relacionados con la creación de obras propias o por encargo.
+El usuario puede escribir e introducir textos, elegir y personalizar
+tipografías, colores, fondos, formatos, márgenes y sellos; importar
+imágenes propias o autorizadas; guardar, modificar y eliminar sus
+configuraciones; y descargar sus obras. También puede emplear lectores
+de pantalla, atajos de teclado y otras tecnologías de asistencia,
+así como los ajustes de accesibilidad de su navegador o dispositivo.
+Se permiten las copias técnicas necesarias para el funcionamiento
+normal de la aplicación y aquellas que la legislación aplicable
+autorice expresamente.
+3. DERECHOS SOBRE LAS OBRAS DE LOS USUARIOS
+El usuario conserva los derechos que le correspondan sobre sus textos,
+imágenes, diseños, firmas y demás contenidos que introduzca o cree
+mediante JESSIK. El uso de la herramienta no implica una cesión de
+esos derechos a la titular.
+Se autoriza expresamente al usuario a descargar, conservar, modificar,
+reproducir, imprimir, publicar, exhibir, distribuir, regalar, vender,
+licenciar y monetizar sus obras exportadas, tanto en formato digital
+como físico, sin necesidad de solicitar autorización adicional ni
+pagar regalías a la titular por el uso de JESSIK.
+Este permiso incluye los resultados que incorporen los fondos,
+texturas, formas de sellos y demás elementos decorativos propios de
+JESSIK, cuando estos formen parte de una obra creada mediante las
+funciones de la aplicación y la titular tenga facultades para
+autorizar su uso.
+No se exige mencionar a JESSIK ni a su titular en las obras resultantes.
+El usuario puede personalizar o eliminar el texto de su propia firma
+o sello mediante las funciones de la aplicación. Esto no elimina las
+obligaciones de atribución que puedan corresponder a materiales de
+terceros.
+El usuario puede conceder a otras personas permisos sobre sus obras,
+incluidos los usos comerciales de las mismas, sujetos a los derechos
+de terceros que resulten aplicables.
+La autorización sobre las obras obtenidas legítimamente bajo esta
+licencia es permanente y no se extingue por la retirada de JESSIK,
+el cese del servicio o un cambio posterior de licencia. No constituye
+una cesión de los derechos de propiedad intelectual sobre el programa,
+sus recursos originales ni su identidad gráfica.
+4. LIMITACIONES Y USOS NO AUTORIZADOS
+Salvo autorización previa y expresa por escrito de la titular,
+licencia específica de un tercero o disposición legal que lo permita,
+no se concede permiso para:
+a) Copiar, distribuir, alojar en otros sitios web, republicar o poner
+   a disposición de terceros el programa o partes protegidas de este,
+   ya sea en su estado original o modificado.
+b) Adaptar, traducir, modificar, transformar o reutilizar el código
+   y otros elementos protegidos de JESSIK para crear, publicar o
+   distribuir una versión derivada, un clon, una aplicación o un
+   servicio distinto.
+c) Vender, revender, sublicenciar, alquilar, ofrecer como servicio
+   independiente o explotar comercialmente JESSIK como software,
+   ni cobrar por el acceso al programa sin autorización.
+d) Extraer, empaquetar, vender, redistribuir o reutilizar como
+   recursos independientes los fondos, imágenes, sonidos, logotipo,
+   sellos u otros materiales propios del proyecto. Se exceptúa el uso
+   de los elementos decorativos incorporados a las obras previsto
+   en la sección 3.
+e) Retirar o alterar los avisos de autoría, copyright o licencia
+   del código, de la documentación o de los recursos originales
+   del proyecto, o atribuirse indebidamente su creación.
+f) Utilizar el nombre, el logotipo o la identidad de JESSIK para
+   presentar un producto ajeno como oficial, para hacer creer que
+   existe respaldo de la titular o para inducir a confusión sobre
+   el origen del programa.
+Estas limitaciones no impiden compartir el enlace oficial de JESSIK,
+hacer referencias veraces a la herramienta, prestar servicios de
+creación de obras a terceros mediante su uso autorizado, ni ejercer
+los derechos y excepciones reconocidos por la legislación aplicable.
+Tampoco restringen el uso de ideas, métodos, conceptos o funcionalidades
+que por sí mismos no estén protegidos por derechos exclusivos.
+5. REPOSITORIO PÚBLICO Y CONTRIBUCIONES
+El hecho de que el repositorio se encuentre públicamente disponible
+en GitHub no otorga permisos adicionales sobre JESSIK.
+Se respetan los derechos de visualización y de creación de bifurcaciones
+(forks) dentro de GitHub en los términos exigidos por las condiciones
+de servicio de dicha plataforma. Fuera de esos permisos, las copias
+y bifurcaciones no cuentan con autorización general para su explotación,
+distribución, publicación como productos independientes o comercialización.
+Las propuestas de mejora, informes de errores y sugerencias son
+bienvenidos. La incorporación de contribuciones al proyecto deberá
+contar con la autorización de sus respectivos titulares y no se
+presumirá una cesión de derechos por el mero envío de una propuesta.
+6. COMPONENTES Y MATERIALES DE TERCEROS
+JESSIK incorpora o utiliza componentes de terceros que conservan
+sus respectivas licencias y avisos de propiedad intelectual.
+Entre ellos se encuentra html2canvas, versión 1.4.1, distribuido
+bajo la licencia MIT, cuyo aviso de copyright corresponde a Niklas
+von Hertzen (2012). Su licencia puede consultarse en:
+https://github.com/niklasvh/html2canvas/blob/v1.4.1/LICENSE
+Las tipografías disponibles pueden depender de las fuentes instaladas
+en el dispositivo del usuario. Estas conservan las condiciones de
+sus propios titulares.
+Los fondos, sonidos, imágenes y demás recursos que tengan una licencia
+o atribución particular se rigen por sus propias condiciones. Esta
+licencia no restringe ni amplía los derechos concedidos separadamente
+por terceros, ni autoriza usos sobre materiales respecto de los
+cuales la titular no disponga de los derechos necesarios.
+El usuario deberá contar con los permisos pertinentes para utilizar
+textos, imágenes, marcas, firmas y otros contenidos ajenos que
+incorpore a sus creaciones, y respetar sus condiciones al publicarlos
+o comercializarlos.
+7. DISPONIBILIDAD Y RESPONSABILIDAD
+JESSIK se proporciona en el estado en que se encuentra. No se garantiza
+su funcionamiento ininterrumpido, su compatibilidad con todos los
+dispositivos o tecnologías de asistencia, la ausencia de errores ni la
+continuidad de su mantenimiento.
+El usuario deberá conservar copias de sus obras y revisar los resultados
+antes de publicarlos. Las configuraciones se guardan en el almacenamiento
+local del navegador en la versión actual, por lo que pueden perderse
+al eliminar los datos del sitio, cambiar de navegador o dispositivo,
+o por otras limitaciones técnicas.
+Las ayudas de contraste, los avisos de distribución y las demás
+funciones de accesibilidad no sustituyen la revisión del resultado,
+en particular cuando se utilizan imágenes externas personalizadas.
+En la medida permitida por la legislación aplicable, la titular no
+responde por daños o pérdidas derivados del uso indebido del programa,
+de la pérdida de contenidos o configuraciones locales, ni de actos
+del usuario que vulneren derechos de terceros.
+Nada de lo dispuesto en esta licencia excluye las responsabilidades
+que legalmente no puedan excluirse ni limita los derechos irrenunciables
+de los usuarios.
+8. VIGENCIA Y RESERVA DE DERECHOS
+Esta licencia entra en vigor desde su publicación por la titular.
+Los permisos de uso del programa podrán cesar respecto de quien
+incumpla sus condiciones, sin perjuicio de los derechos legítimamente
+adquiridos sobre sus obras conforme a la sección 3.
+La titular podrá publicar nuevas versiones del programa o de la
+licencia, suspender su distribución o modificar su disponibilidad.
+Las nuevas condiciones no retirarán retroactivamente las autorizaciones
+ya concedidas sobre las obras obtenidas lícitamente.
+Todos los derechos sobre JESSIK que no se hayan concedido de manera
+expresa en este documento quedan reservados a sus respectivos titulares.
+
+Para solicitar permisos distintos de los aquí previstos, el interesado
+puede dirigirse a Jessy Herrera por los canales oficiales del proyecto:
+https://github.com/Jessy-Herrera
+Esta licencia podrá reproducirse íntegramente para informar a los
+usuarios de las condiciones de uso de JESSIK.
