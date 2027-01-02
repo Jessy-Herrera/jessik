@@ -257,7 +257,6 @@
 
             <label for="texto-input">Cuerpo del Texto</label>
             <textarea id="texto-input" rows="9" oninput="actualizar()" spellcheck="true" placeholder="Escribe tu texto aquí..."></textarea>
-            <div id="aviso-desbordamiento" aria-live="polite" style="color: #dc3545; font-weight: bold; margin-top: 8px; text-align: center;"></div>
         </div>
 
         <!-- PANTALLA 2: CONFIGURACIÓN DEL TÍTULO -->
@@ -342,26 +341,26 @@
                     <label for="select-fondo">Catálogo de Fondos:</label>
                     <select id="select-fondo" onchange="actualizar()">
                         <optgroup label="Lienzos Claros">
-                            <option value="white">Blanco Limpio Sólido</option>
-                            <option value="#faf3e0">Crema Suave / Marfil Sólido</option>
-                            <option value="#fde4ec">Rosa Pastel Claro Sólido</option>
-                            <option value="#e3f2fd">Azul Cielo Suave Sólido</option>
-                            <option value="fondo-antiguo">Carta Envejecida</option>
-                            <option value="fondo-marmol">Mármol</option>
-                            <option value="fondo-acuarela">Acuarela Pastel</option>
-                            <option value="fondo-arena">Arena con Conchitas</option>
+                            <option value="white">Blanco Sólido (claro)</option>
+                            <option value="#faf3e0">Crema Suave (claro)</option>
+                            <option value="#fde4ec">Rosa Pastel (claro)</option>
+                            <option value="#e3f2fd">Azul Cielo (claro)</option>
+                            <option value="fondo-antiguo">Carta Envejecida (claro, papel antiguo con textura)</option>
+                            <option value="fondo-marmol">Mármol (claro, textura de piedra con pequeñas rayas doradas)</option>
+                            <option value="fondo-acuarela">Acuarela Pastel (claro, manchas suaves de color)</option>
+                            <option value="fondo-arena">Arena con Conchas (claro, arena crema con conchas pequeñas en las esquinas)</option>
                         </optgroup>
                         <optgroup label="Lienzos Oscuros">
-                            <option value="black">Negro Profundo Sólido</option>
-                            <option value="#3e2723">Café Chocolate Sólido</option>
-                            <option value="#800000">Rojo Vino Sólido</option>
-                            <option value="#0b1d3a">Azul Marino Profundo Sólido</option>
-                            <option value="#1b3a2b">Verde Bosque Oscuro Sólido</option>
-                            <option value="#2e1a36">Morado Berenjena / Ciruela Sólido</option>
-                            <option value="fondo-cuero">Cuero marrón</option>
-                            <option value="fondo-nocturno">Cielo Nocturno</option>
-                            <option value="fondo-lluvia">Ventana Lluviosa</option>
-                            <option value="fondo-nieve">Nieve Invernal</option>
+                            <option value="black">Negro Profundo (oscuro,)</option>
+                            <option value="#3e2723">Café Chocolate (oscuro)</option>
+                            <option value="#800000">Rojo Vino (oscuro y elegante)</option>
+                            <option value="#0b1d3a">Azul Marino (oscuro)</option>
+                            <option value="#1b3a2b">Verde Bosque Oscuro</option>
+                            <option value="#2e1a36">Morado Ciruela (oscuro)</option>
+                            <option value="fondo-cuero">Cuero marrón (oscuro, textura de piel clásica)</option>
+                            <option value="fondo-nocturno">Cielo Nocturno (oscuro, noche estrellada)</option>
+                            <option value="fondo-lluvia">Ventana Lluviosa (oscuro, cristal con gotas de lluvia)</option>
+                            <option value="fondo-nieve">Nieve (oscuro, azul invernal con copos en los bordes)</option>
                         </optgroup>
                     </select>
                 </div>
@@ -456,6 +455,9 @@
             </div>
         </div>
 
+        <!-- ALERTA GLOBAL DE DESBORDAMIENTO (VISIBLE EN TODAS LAS PANTALLAS) -->
+        <div id="aviso-desbordamiento" aria-live="polite" style="color: #dc3545; font-weight: bold; margin-top: 12px; text-align: center;"></div>
+
         <!-- BARRA DE NAVEGACIÓN INFERIOR (ORDEN ACCESIBLE EN HTML, ORDEN VISUAL POR CSS) -->
         <div class="botones-navegacion">
             <button id="btn-atras" onclick="cambiarPantalla(-1)" class="btn-secundario" style="display:none; color:#333; background:#eee; border-color:#bbb;">Atrás</button>
@@ -477,8 +479,11 @@
         <p>Puedes subir si quieres tu propio fondo.<br>
         <strong>Nota:</strong> No me hago responsable de la falta de contraste si tú subes una imagen, ya que si usas una de las predeterminadas la página te mandará un aviso explicando que hay un error para que puedas corregirlo.</p>
         <p>Lo mejor de todo es que puedes firmar. Hay sellos predeterminados, como un corazoncito, una nube o un óvalo, para que dentro puedas poner tus iniciales o algo que te identifique.</p>
+        <p><strong>Nota sobre el límite de texto:</strong> No hay un límite exacto de caracteres; el espacio disponible depende del formato y del tamaño de letra que elijas. Si tu texto es muy largo para la hoja, la letra se reducirá automáticamente hasta su límite legible y, si aun así no cabe, la página te avisará abajo en cualquier pantalla. Para escritos muy largos, te recomiendo elegir el formato <strong>Hoja Infinita</strong> en la Pantalla 4.</p>
         <p>Y va, para que este manual no se haga larguísimo, te invito a explorar la página por tu cuenta.</p>
         <p><strong>Nota:</strong> No soy programadora, así que no prometo darle mantenimiento constante debido a mis estudios y demás, pero espero que disfrutes tanto como yo mi creación. 💙</p>
+        <p><strong>Creado por:</strong> Jessica Herrera González<br>
+        TikTok: <a href="https://www.tiktok.com/@jessica.herrera.gl" target="_blank" rel="noopener noreferrer">@jessica.herrera.gl</a> | Instagram: <a href="https://www.instagram.com/jessy.herrera.15?igsh=a2ZvY2xmbW45c203" target="_blank" rel="noopener noreferrer">@jessy.herrera.15</a></p>
         <h4>Atajos de teclado</h4>
         <ul>
             <li><strong>Alt + 1 al 6:</strong> Ir directamente a la pantalla del 1 al 6.</li>
